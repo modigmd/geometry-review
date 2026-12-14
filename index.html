@@ -67,7 +67,7 @@ async function start(resume){
  $('fresh').disabled=$('resume').disabled=true;fail('Loading…');
  try{packet=packet||await unlock()}catch{return fail('Check your link and connection')}
  finally{$('fresh').disabled=$('resume').disabled=false}
- const {data,images}=packet,items=data.items,fields=Object.keys(data.questions);
+ const {data,images}=packet,items=data.items,fields=['readable','useful'];
  const legacy='geometry-review-'+data.packet+'-'+items[0].code;
  const key=legacy+'-name-'+name.normalize('NFC').toLowerCase();
  let saved=null;
@@ -134,7 +134,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)send()});
 const snapshot=()=>JSON.stringify({key,index:i,rows:answer,ballot,revision});
 const done=a=>fields.every(f=>data.choices.includes(a[f]));
 const cap=t=>t[0].toUpperCase()+t.slice(1);
-$('guide').textContent=data.guide.split('Enter yes')[0].trim()+'\n\nFor standard-size ratings, use Actual size or turn your phone sideways until the full drawing fits at 100% zoom. Choose yes, no or unsure for each question. Add a brief reason, especially for no or unsure. Use Next after all three answers. Your name and answers save automatically to a private Google Sheet. Wait for Saved before closing.';
+$('guide').textContent=data.guide.split('Enter yes')[0].trim()+'\n\nFor standard-size ratings, use Actual size or turn your phone sideways until the full drawing fits at 100% zoom. Choose yes, no or unsure for each question. Add a brief reason, especially for no or unsure. Use Next after both answers. Your name and answers save automatically to a private Google Sheet. Wait for Saved before closing.';
 for(let f of fields){
  let box=document.createElement('fieldset');box.innerHTML='<legend>'+cap(f)+'</legend><p></p><div class="opts"></div>';box.querySelector('p').textContent=data.questions[f];
  for(let v of data.choices){let label=document.createElement('label');label.className='opt';label.innerHTML='<input type="radio" name="'+f+'" value="'+v+'"><span>'+cap(v)+'</span>';label.firstChild.onchange=()=>{answer[i][f]=v;changed()};box.lastChild.append(label)}
